@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — EventFlow ERS</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="dashboard">
+  <div class="admin-layout">
+    <aside id="adminSidebar" class="admin-sidebar">
+      <a href="/admin-dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Admin Console</span>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="/admin-dashboard.html" class="sidebar-link active">Dashboard</a>
+        <a href="/admin-events.html" class="sidebar-link">Manage Events</a>
+        <a href="/admin-registrations.html" class="sidebar-link">Registrations</a>
+        <a href="/index.html" class="sidebar-link">Public Portal</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="adminUsernameLabel" style="font-size: 13px; color: rgba(255,255,255,0.75);"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-secondary btn-sm sidebar-toggle">Menu</button>
+          <h1>Dashboard Overview</h1>
+        </div>
+        <div class="admin-user-bar">
+          <a href="/admin-events.html" class="btn btn-primary btn-sm">+ Create Event</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section class="kpi-grid" aria-label="Database analytics summary">
+          <article class="kpi-card"><div class="kpi-label">Total Events</div><div id="kpiTotalEvents" class="kpi-value">0</div></article>
+          <article class="kpi-card"><div class="kpi-label">Upcoming Events</div><div id="kpiUpcomingEvents" class="kpi-value">0</div></article>
+          <article class="kpi-card"><div class="kpi-label">Completed Events</div><div id="kpiCompletedEvents" class="kpi-value">0</div></article>
+          <article class="kpi-card"><div class="kpi-label">Confirmed Regs</div><div id="kpiTotalRegs" class="kpi-value">0</div></article>
+          <article class="kpi-card"><div class="kpi-label">Available Seats</div><div id="kpiAvailableSeats" class="kpi-value">0</div></article>
+          <article class="kpi-card"><div class="kpi-label">Cancelled Regs</div><div id="kpiCancelledRegs" class="kpi-value">0</div></article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel">
+            <h2 style="font-size: 17px;">Registration Trends (Daily)</h2>
+            <div id="trendsChart" class="trend-chart"></div>
+          </article>
+
+          <article class="panel">
+            <h2 style="font-size: 17px;">Category Summary</h2>
+            <div id="categorySummaryList" class="cat-bar-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="table-card">
+            <div class="table-card-head">
+              <h2>Recent Registrations</h2>
+              <a href="/admin-registrations.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Reg ID</th>
+                    <th>Student</th>
+                    <th>Event</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentRegsBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="table-card">
+            <div class="table-card-head">
+              <h2>Upcoming Events</h2>
+              <a href="/admin-events.html" class="btn btn-secondary btn-sm">Manage</a>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Seats Left</th>
+                  </tr>
+                </thead>
+                <tbody id="upcomingEventsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

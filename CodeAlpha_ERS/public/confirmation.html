@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Confirmation — EventFlow</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="confirmation">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Event Registration System</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">
+        Menu
+      </button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/events.html" class="nav-link">Events</a>
+        <a href="/lookup.html" class="nav-link">My Registration</a>
+        <a href="/admin-login.html" class="nav-link nav-admin">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="confirmMissingAlert" class="alert alert-info hidden">
+        No recent confirmation was found in this browser session. Use
+        <a href="/lookup.html" style="font-weight: 700; text-decoration: underline;">Registration Lookup</a>
+        with your Registration ID and email to retrieve your pass.
+      </div>
+
+      <section id="confirmPassCard" class="pass-card hidden">
+        <div class="pass-header">
+          <div>
+            <span class="badge badge-glass">Confirmed Pass</span>
+            <h1 id="confEventTitle" style="margin: 8px 0 0; font-size: 22px;"></h1>
+          </div>
+          <div class="pass-code" id="confCode"></div>
+        </div>
+
+        <div class="pass-body">
+          <p style="margin-top: 0; color: var(--text-secondary);">
+            Save your <strong>Registration ID</strong> above. You will need both your Registration ID and
+            registered email address to view or cancel this registration later.
+          </p>
+
+          <div class="pass-grid">
+            <div class="pass-field"><small>Attendee Name</small><strong id="confFullName"></strong></div>
+            <div class="pass-field"><small>Email Address</small><strong id="confEmail"></strong></div>
+            <div class="pass-field"><small>Phone Number</small><strong id="confPhone"></strong></div>
+            <div class="pass-field"><small>College / Institution</small><strong id="confInstitution"></strong></div>
+            <div class="pass-field"><small>Student ID</small><strong id="confStudentId"></strong></div>
+            <div class="pass-field"><small>Registration Status</small><strong id="confStatus"></strong></div>
+            <div class="pass-field"><small>Event Date &amp; Time</small><strong id="confSchedule"></strong></div>
+            <div class="pass-field"><small>Venue &amp; Organizer</small><strong id="confVenue"></strong></div>
+          </div>
+        </div>
+
+        <div class="pass-actions no-print">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="printConfirmBtn" class="btn btn-primary">Print Confirmation</button>
+            <a href="/lookup.html" class="btn btn-secondary">Manage Registration</a>
+          </div>
+          <a href="/events.html" class="btn btn-secondary">Browse More Events</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <span class="brand-label">
+            <span class="brand-name">EventFlow</span>
+            <span class="brand-tag">Event Registration System</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/registration.js" defer></script>
+</body>
+</html>

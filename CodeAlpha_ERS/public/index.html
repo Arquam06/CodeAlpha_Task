@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow — Campus &amp; Tech Event Registration System</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Event Registration System</span>
+        </span>
+      </a>
+
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">
+        Menu
+      </button>
+
+      <nav id="navMenu" class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-link active">Home</a>
+        <a href="/events.html" class="nav-link">Events</a>
+        <a href="/lookup.html" class="nav-link">My Registration</a>
+        <a href="/admin-login.html" class="nav-link nav-admin">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Official Event &amp; Workshop Portal</span>
+          <h1>Discover events, reserve your seat, and manage registrations seamlessly.</h1>
+          <p>
+            Browse upcoming workshops, hackathons, seminars, and conferences. Register in seconds,
+            receive a verified confirmation ID, and look up or cancel anytime.
+          </p>
+          <div class="hero-actions">
+            <a href="/events.html" class="btn btn-primary">Browse All Events</a>
+            <a href="/lookup.html" class="btn btn-secondary">Lookup Registration</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h2>Already registered?</h2>
+          <p>Verify your Registration ID and email address to view your pass, print confirmation, or cancel your seat.</p>
+          <a href="/lookup.html" class="btn btn-primary btn-sm">Open Registration Lookup</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="container">
+        <div class="search-card">
+          <form id="homeSearchForm" class="search-form">
+            <div>
+              <label for="homeSearchQuery">Search events</label>
+              <input id="homeSearchQuery" type="search" placeholder="Search by title, venue, or organizer..." />
+            </div>
+            <div>
+              <label for="homeSearchCategory">Category</label>
+              <select id="homeSearchCategory">
+                <option value="all">All Categories</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Conference">Conference</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Networking">Networking</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div style="align-self: end;">
+              <button type="submit" class="btn btn-navy">Find Events</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Events</h2>
+            <p>Open upcoming events currently accepting student registrations.</p>
+          </div>
+          <a href="/events.html" class="btn btn-secondary btn-sm">View Full Catalog</a>
+        </div>
+        <div id="featuredEventsGrid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Upcoming Events</h2>
+            <p>Scheduled sessions ordered chronologically by event date.</p>
+          </div>
+          <a href="/events.html?status=upcoming" class="btn btn-secondary btn-sm">See All Upcoming</a>
+        </div>
+        <div id="upcomingEventsGrid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Event Categories</h2>
+            <p>Explore live published events grouped by category.</p>
+          </div>
+        </div>
+        <div id="categoriesGrid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>How It Works</h2>
+            <p>Simple, transparent registration from discovery to check-in.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Explore &amp; Verify Availability</h3>
+            <p>Filter events by category or date and inspect live seat counts, deadlines, and venue details.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Register Atomically</h3>
+            <p>Submit your student details. SQLite transactions guarantee accurate seat allocation with zero overbooking.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Print or Manage Anytime</h3>
+            <p>Receive a unique Registration ID immediately. Print your confirmation pass or cancel with email verification.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <span class="brand-label">
+            <span class="brand-name">EventFlow</span>
+            <span class="brand-tag">Event Registration System</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Events — EventFlow</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="events">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Event Registration System</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">
+        Menu
+      </button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/events.html" class="nav-link active">Events</a>
+        <a href="/lookup.html" class="nav-link">My Registration</a>
+        <a href="/admin-login.html" class="nav-link nav-admin">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Event Catalog</h1>
+      <p>Search, filter by category or date, and track live seat availability for every published event.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="tabs-row" role="tablist" aria-label="Event timeline filter">
+        <button type="button" class="tab-btn active" data-status="upcoming">Upcoming Events</button>
+        <button type="button" class="tab-btn" data-status="completed">Completed Events</button>
+        <button type="button" class="tab-btn" data-status="all">All Events</button>
+      </div>
+
+      <form id="eventsFilterForm" class="filters-bar">
+        <div>
+          <label for="filterSearch">Search</label>
+          <input id="filterSearch" type="search" placeholder="Title, venue, or organizer..." />
+        </div>
+        <div>
+          <label for="filterCategory">Category</label>
+          <select id="filterCategory">
+            <option value="all">All Categories</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Conference">Conference</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Networking">Networking</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterDate">Exact Date</label>
+          <input id="filterDate" type="date" />
+        </div>
+        <div>
+          <label for="filterSort">Sort by Date</label>
+          <select id="filterSort">
+            <option value="date_asc">Earliest First</option>
+            <option value="date_desc">Latest First</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <div id="eventsResultMeta" style="margin-bottom: 16px; color: var(--text-secondary); font-size: 14px;"></div>
+      <div id="eventsListGrid" class="events-grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <span class="brand-label">
+            <span class="brand-name">EventFlow</span>
+            <span class="brand-tag">Event Registration System</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/events.js" defer></script>
+</body>
+</html>

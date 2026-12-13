@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — EventFlow ERS</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body data-admin-page="login">
+  <main class="login-shell">
+    <section class="login-card">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Admin Portal</span>
+        </span>
+      </a>
+
+      <h1>Administrator Sign In</h1>
+      <p>Sign in with the administrator credentials configured for this EventFlow instance.</p>
+
+      <div id="loginError" class="alert alert-error hidden"></div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="field-group">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" type="text" autocomplete="username" required placeholder="admin" />
+        </div>
+        <div class="field-group">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%;">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <div style="margin-top: 20px; text-align: center; font-size: 13px;">
+        <a href="/index.html" style="color: var(--blue-600); text-decoration: none; font-weight: 600;">
+          &larr; Return to Public Event Portal
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

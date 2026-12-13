@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details — EventFlow</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="event-details">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Event Registration System</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">
+        Menu
+      </button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/events.html" class="nav-link active">Events</a>
+        <a href="/lookup.html" class="nav-link">My Registration</a>
+        <a href="/admin-login.html" class="nav-link nav-admin">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <a href="/events.html" style="color: var(--blue-100); font-size: 13px; text-decoration: none;">&larr; Back to Events</a>
+      <h1 id="detailTitle" style="margin-top: 8px;">Loading event details...</h1>
+      <p id="detailSubtitle"></p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div id="detailError" class="alert alert-error hidden"></div>
+
+      <div id="detailContent" class="two-col-layout hidden">
+        <article class="panel">
+          <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap;">
+            <span id="detailCategoryBadge" class="badge badge-info"></span>
+            <span id="detailStatusBadge" class="badge"></span>
+          </div>
+          <h2>About This Event</h2>
+          <p id="detailDescription" style="color: var(--text-secondary); white-space: pre-line;"></p>
+        </article>
+
+        <aside class="panel">
+          <h3>Schedule &amp; Registration</h3>
+          <div class="info-list">
+            <div class="info-row"><span>Event Date</span><strong id="detailDate"></strong></div>
+            <div class="info-row"><span>Start Time</span><strong id="detailTime"></strong></div>
+            <div class="info-row"><span>Venue</span><strong id="detailVenue"></strong></div>
+            <div class="info-row"><span>Organizer</span><strong id="detailOrganizer"></strong></div>
+            <div class="info-row"><span>Total Capacity</span><strong id="detailCapacity"></strong></div>
+            <div class="info-row"><span>Available Seats</span><strong id="detailAvailableSeats"></strong></div>
+            <div class="info-row"><span>Registration Deadline</span><strong id="detailDeadline"></strong></div>
+          </div>
+
+          <div id="detailActionWrap">
+            <a id="detailRegisterBtn" href="#" class="btn btn-primary" style="width: 100%;">Register for Event</a>
+          </div>
+          <p id="detailClosedNote" class="field-hint hidden" style="margin-top: 10px;"></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <span class="brand-label">
+            <span class="brand-name">EventFlow</span>
+            <span class="brand-tag">Event Registration System</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/events.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Lookup — EventFlow</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="lookup">
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Event Registration System</span>
+        </span>
+      </a>
+      <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navMenu">
+        Menu
+      </button>
+      <nav id="navMenu" class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/events.html" class="nav-link">Events</a>
+        <a href="/lookup.html" class="nav-link active">My Registration</a>
+        <a href="/admin-login.html" class="nav-link nav-admin">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Lookup &amp; Manage Registration</h1>
+      <p>Enter both your Registration ID and registered email address to verify your booking.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container two-col-layout">
+      <section class="panel">
+        <h2>Verify Your Booking</h2>
+        <div id="lookupAlert" class="alert hidden"></div>
+        <form id="lookupForm" novalidate>
+          <div class="field-group">
+            <label for="lookupCode">Registration ID *</label>
+            <input id="lookupCode" type="text" required placeholder="ERS-2026-XXXXXXXX" />
+          </div>
+          <div class="field-group">
+            <label for="lookupEmail">Registered Email Address *</label>
+            <input id="lookupEmail" type="email" required placeholder="jane.doe@university.edu" />
+          </div>
+          <button type="submit" id="lookupSubmitBtn" class="btn btn-primary">Find Registration</button>
+        </form>
+      </section>
+
+      <section id="lookupResultPanel" class="panel hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h2 style="margin: 0;">Registration Details</h2>
+          <span id="lookupStatusBadge" class="badge"></span>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row"><span>Registration ID</span><strong id="resCode"></strong></div>
+          <div class="info-row"><span>Event</span><strong id="resEventTitle"></strong></div>
+          <div class="info-row"><span>Date &amp; Time</span><strong id="resSchedule"></strong></div>
+          <div class="info-row"><span>Venue</span><strong id="resVenue"></strong></div>
+          <div class="info-row"><span>Attendee</span><strong id="resFullName"></strong></div>
+          <div class="info-row"><span>Email</span><strong id="resEmail"></strong></div>
+          <div class="info-row"><span>Phone</span><strong id="resPhone"></strong></div>
+          <div class="info-row"><span>Institution</span><strong id="resInstitution"></strong></div>
+          <div class="info-row"><span>Student ID</span><strong id="resStudentId"></strong></div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="printLookupBtn" class="btn btn-secondary">Print Pass</button>
+          <button type="button" id="openCancelModalBtn" class="btn btn-danger hidden">Cancel Registration</button>
+        </div>
+        <p id="lookupCancelNote" class="field-hint hidden" style="margin-top: 10px;"></p>
+      </section>
+    </div>
+  </main>
+
+  <div id="cancelConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cancelModalTitle">Cancel Registration?</h3>
+      </div>
+      <div class="modal-content">
+        <p style="margin-top: 0;">
+          Are you sure you want to cancel your registration <strong id="cancelTargetCode"></strong>?
+          Your reserved seat will immediately be released for other participants.
+        </p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="dismissCancelModalBtn" class="btn btn-secondary btn-sm">Keep Seat</button>
+        <button type="button" id="confirmCancelBtn" class="btn btn-danger btn-sm">Yes, Cancel Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">EF</span>
+          <span class="brand-label">
+            <span class="brand-name">EventFlow</span>
+            <span class="brand-tag">Event Registration System</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/lookup.js" defer></script>
+</body>
+</html>

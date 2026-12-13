@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Registrations — EventFlow Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="registrations">
+  <div class="admin-layout">
+    <aside id="adminSidebar" class="admin-sidebar">
+      <a href="/admin-dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Admin Console</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="/admin-dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="/admin-events.html" class="sidebar-link">Manage Events</a>
+        <a href="/admin-registrations.html" class="sidebar-link active">Registrations</a>
+        <a href="/index.html" class="sidebar-link">Public Portal</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="adminUsernameLabel" style="font-size: 13px; color: rgba(255,255,255,0.75);"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-secondary btn-sm sidebar-toggle">Menu</button>
+          <h1>Registration Management</h1>
+        </div>
+        <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">Export CSV</button>
+      </header>
+
+      <main class="admin-content">
+        <section class="table-card">
+          <div class="table-card-head">
+            <h2>All Registrations</h2>
+            <div class="toolbar-row">
+              <input id="regSearchInput" type="search" placeholder="Name, email, or Reg ID..." />
+              <select id="regEventFilter">
+                <option value="">All Events</option>
+              </select>
+              <select id="regStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Registration ID</th>
+                  <th>Student Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Event Name</th>
+                  <th>Registered</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminRegsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Registration Detail Modal -->
+  <div id="regDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="regModalHeading">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <h3 id="regModalHeading">Registration Details</h3>
+      </div>
+      <div id="regDetailModalBody" class="modal-content"></div>
+      <div class="modal-foot">
+        <button type="button" id="closeRegDetailBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Cancel Registration Modal -->
+  <div id="adminCancelRegModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminCancelHeading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="adminCancelHeading">Cancel Student Registration?</h3>
+      </div>
+      <div class="modal-content">
+        <p id="adminCancelDesc" style="margin-top: 0;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="dismissAdminCancelBtn" class="btn btn-secondary btn-sm">Keep Active</button>
+        <button type="button" id="confirmAdminCancelBtn" class="btn btn-danger btn-sm">Cancel Registration</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

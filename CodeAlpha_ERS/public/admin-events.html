@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Events — EventFlow Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body" data-admin-page="events">
+  <div class="admin-layout">
+    <aside id="adminSidebar" class="admin-sidebar">
+      <a href="/admin-dashboard.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">EF</span>
+        <span class="brand-label">
+          <span class="brand-name">EventFlow</span>
+          <span class="brand-tag">Admin Console</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Admin navigation">
+        <a href="/admin-dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="/admin-events.html" class="sidebar-link active">Manage Events</a>
+        <a href="/admin-registrations.html" class="sidebar-link">Registrations</a>
+        <a href="/index.html" class="sidebar-link">Public Portal</a>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="adminUsernameLabel" style="font-size: 13px; color: rgba(255,255,255,0.75);"></span>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="sidebarToggleBtn" class="btn btn-secondary btn-sm sidebar-toggle">Menu</button>
+          <h1>Event Management</h1>
+        </div>
+        <button type="button" id="openCreateEventBtn" class="btn btn-primary btn-sm">+ New Event</button>
+      </header>
+
+      <main class="admin-content">
+        <section class="table-card">
+          <div class="table-card-head">
+            <h2>All Events</h2>
+            <div class="toolbar-row">
+              <input id="adminEventSearch" type="search" placeholder="Search title or venue..." />
+              <select id="adminEventStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="completed">Completed</option>
+                <option value="published">Published</option>
+                <option value="draft">Unpublished Drafts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Event Title</th>
+                  <th>Category</th>
+                  <th>Date &amp; Time</th>
+                  <th>Seats (Used / Cap)</th>
+                  <th>Visibility</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminEventsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Event Modal -->
+  <div id="eventFormModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <h3 id="eventModalTitle">Create Event</h3>
+      </div>
+      <form id="adminEventForm" novalidate>
+        <div class="modal-content" style="max-height: 75vh; overflow-y: auto;">
+          <div id="eventFormError" class="alert alert-error hidden"></div>
+          <input id="evId" type="hidden" />
+
+          <div class="field-group">
+            <label for="evTitle">Event Title *</label>
+            <input id="evTitle" type="text" maxlength="140" required />
+          </div>
+
+          <div class="field-group">
+            <label for="evDescription">Description *</label>
+            <textarea id="evDescription" maxlength="2000" required></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="evCategory">Category *</label>
+              <select id="evCategory" required>
+                <option value="Workshop">Workshop</option>
+                <option value="Conference">Conference</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Networking">Networking</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Sports">Sports</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="evCapacity">Capacity *</label>
+              <input id="evCapacity" type="number" min="1" max="100000" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="evDate">Event Date *</label>
+              <input id="evDate" type="date" required />
+            </div>
+            <div class="field-group">
+              <label for="evTime">Start Time *</label>
+              <input id="evTime" type="time" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="evDeadline">Registration Deadline *</label>
+              <input id="evDeadline" type="date" required />
+            </div>
+            <div class="field-group">
+              <label for="evOrganizer">Organizer *</label>
+              <input id="evOrganizer" type="text" maxlength="120" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="evVenue">Venue *</label>
+            <input id="evVenue" type="text" maxlength="160" required />
+          </div>
+
+          <label class="checkbox-row" for="evPublished">
+            <input id="evPublished" type="checkbox" checked />
+            <span>Published (visible to public users)</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="closeEventModalBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" id="saveEventBtn" class="btn btn-primary btn-sm">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Details Modal -->
+  <div id="eventDetailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="evDetailHeading">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-head">
+        <h3 id="evDetailHeading">Event Details</h3>
+      </div>
+      <div id="evDetailModalBody" class="modal-content"></div>
+      <div class="modal-foot">
+        <button type="button" id="closeEventDetailBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteEventModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalHeading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="deleteModalHeading">Delete Event?</h3>
+      </div>
+      <div class="modal-content">
+        <p id="deleteEventWarning" style="margin-top: 0;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="cancelDeleteEventBtn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="confirmDeleteEventBtn" class="btn btn-danger btn-sm">Delete Event</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

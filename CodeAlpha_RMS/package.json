@@ -1,0 +1,16 @@
+{
+  "name": "dineflow-rms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DineFlow — Smart Restaurant Management System (FastAPI backend + React/Vite frontend)",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/dev.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "node -e \"const {spawn}=require('child_process'),fs=require('fs'),path=require('path');const win=process.platform==='win32';const py=fs.existsSync(path.join('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'))?path.resolve('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'):(win?'python':'python3');const c=spawn(py,['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8000','--reload','--reload-dir','app'],{cwd:'backend',stdio:'inherit'});c.on('exit',code=>process.exit(code??0))\"",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test": "node -e \"const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path');const win=process.platform==='win32';const py=fs.existsSync(path.join('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'))?path.resolve('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'):(win?'python':'python3');const r=spawnSync(py,['-m','pytest','-v'],{cwd:'backend',stdio:'inherit'});process.exit(r.status??0)\"",
+    "seed": "node -e \"const {spawnSync}=require('child_process'),fs=require('fs'),path=require('path');const win=process.platform==='win32';const py=fs.existsSync(path.join('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'))?path.resolve('backend','.venv',win?'Scripts':'bin',win?'python.exe':'python'):(win?'python':'python3');const r=spawnSync(py,['-m','app.seed'],{cwd:'backend',stdio:'inherit'});process.exit(r.status??0)\""
+  }
+}
