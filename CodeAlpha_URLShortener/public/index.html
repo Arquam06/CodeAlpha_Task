@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnipLink — Developer URL Shortener &amp; Link Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-orb orb-lavender"></span>
+    <span class="ambient-orb orb-blue"></span>
+    <span class="ambient-grid"></span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/" class="brand" aria-label="SnipLink Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SnipLink</strong>
+          <span class="brand-pill">dev</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#shortener" class="nav-link">Shortener</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <span id="healthBadge" class="status-pill status-checking" title="Backend &amp; SQLite status">
+          <span class="status-dot"></span>
+          <span id="healthText">Checking API...</span>
+        </span>
+
+        <button type="button" id="refreshBtn" class="icon-btn" title="Refresh links and analytics" aria-label="Refresh links and analytics">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNavDrawer" class="mobile-nav hidden">
+      <a href="#shortener" class="mobile-nav-link">Shortener</a>
+      <a href="#dashboard" class="mobile-nav-link">Dashboard &amp; Analytics</a>
+      <a href="#features" class="mobile-nav-link">Features</a>
+      <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Primary URL Shortener -->
+    <section id="shortener" class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-intro">
+          <span class="eyebrow-badge">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            Developer-First Link Infrastructure
+          </span>
+          <h1>Short links built for speed, precision, and clean analytics.</h1>
+          <p class="hero-subtitle">
+            Turn unwieldy URLs into crisp 7-character codes or custom branded aliases. Powered by Express, nanoid, and SQLite WAL persistence with zero link bloat.
+          </p>
+        </div>
+
+        <!-- Prominent Hero Shortener Card -->
+        <div class="shortener-hero-card">
+          <form id="shortenForm" class="shorten-form" novalidate>
+            <div class="hero-input-row">
+              <div class="field-group field-url">
+                <label for="originalUrl">Destination URL <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                  <input
+                    id="originalUrl"
+                    name="originalUrl"
+                    type="url"
+                    class="input-lg"
+                    placeholder="https://docs.example.com/v2/architecture/distributed-systems"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <small id="urlValidationHint" class="field-hint">Paste any valid http:// or https:// URL</small>
+              </div>
+
+              <div class="field-group field-alias">
+                <label for="customAlias">Custom Alias <span class="optional">(optional)</span></label>
+                <div class="alias-input-wrap alias-input-lg">
+                  <span id="hostPrefix" class="alias-prefix">/</span>
+                  <input
+                    id="customAlias"
+                    name="customAlias"
+                    type="text"
+                    placeholder="api-docs"
+                    maxlength="32"
+                    pattern="[a-zA-Z0-9_-]{3,32}"
+                    autocomplete="off"
+                  />
+                </div>
+                <small id="aliasValidationHint" class="field-hint">3–32 chars (letters, numbers, -, _)</small>
+              </div>
+
+              <div class="hero-submit-col">
+                <button type="submit" id="submitBtn" class="btn btn-primary btn-lg">
+                  <svg class="btn-icon-default" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                  <span class="btn-spinner hidden" aria-hidden="true"></span>
+                  <span class="btn-label">Shorten URL</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-form-footer">
+              <div class="hero-hints">
+                <span class="hint-chip">
+                  <span class="dot-lavender"></span>
+                  Duplicate URLs automatically reuse existing auto-codes
+                </span>
+              </div>
+              <button type="button" id="clearFormBtn" class="btn-text-reset">Reset fields</button>
+            </div>
+          </form>
+
+          <!-- Generated Short URL Result Card -->
+          <div id="resultPanel" class="result-panel hidden" aria-live="polite">
+            <div class="result-main">
+              <div class="result-meta">
+                <span id="resultBadge" class="badge badge-success">New link created</span>
+                <span id="resultOriginal" class="result-original"></span>
+              </div>
+              <a id="resultShortLink" href="#" target="_blank" rel="noopener noreferrer" class="result-short-url"></a>
+            </div>
+            <div class="result-actions">
+              <button type="button" id="copyResultBtn" class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span>Copy URL</span>
+              </button>
+              <a id="visitResultBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span>Open &amp; Test</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" x2="21" y1="14" y2="3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Analytics & Link Management Dashboard -->
+    <section id="dashboard" class="section">
+      <div class="container dashboard-stack">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">Workspace Analytics</span>
+            <h2>Live Link Telemetry &amp; Management</h2>
+          </div>
+          <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span>Export JSON</span>
+          </button>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="stats-grid" aria-label="Link analytics overview">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Links</span>
+              <span class="stat-icon icon-lavender" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+              </span>
+            </div>
+            <div id="totalLinksStat" class="stat-value">0</div>
+            <div class="stat-sub">Active redirects in SQLite</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Total Clicks</span>
+              <span class="stat-icon icon-blue" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+            </div>
+            <div id="totalClicksStat" class="stat-value">0</div>
+            <div class="stat-sub">Verified 302 redirect hits</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Custom Aliases</span>
+              <span class="stat-icon icon-navy" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </span>
+            </div>
+            <div id="customLinksStat" class="stat-value">0</div>
+            <div class="stat-sub">Branded human-readable paths</div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span class="stat-label">Avg. Clicks / Link</span>
+              <span class="stat-icon icon-teal" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" x2="12" y1="20" y2="10" />
+                  <line x1="18" x2="18" y1="20" y2="4" />
+                  <line x1="6" x2="6" y1="20" y2="16" />
+                </svg>
+              </span>
+            </div>
+            <div id="avgClicksStat" class="stat-value">0.0</div>
+            <div class="stat-sub">Live engagement average</div>
+          </article>
+        </div>
+
+        <!-- Analytics Charts Row -->
+        <div class="analytics-grid">
+          <article class="card">
+            <div class="card-header-inline">
+              <div>
+                <h3>Top Performing Links</h3>
+                <p class="card-subtitle">Click distribution across your most visited URLs.</p>
+              </div>
+              <span class="badge badge-lavender">Real-Time</span>
+            </div>
+            <div id="topLinksChart" class="bar-chart-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header-inline">
+              <div>
+                <h3>Link Composition &amp; Activity</h3>
+                <p class="card-subtitle">Custom vs. auto ratio and latest events.</p>
+              </div>
+            </div>
+            <div class="composition-panel">
+              <div class="composition-bar-track" aria-label="Custom versus auto-generated link ratio">
+                <div id="customRatioBar" class="composition-bar-custom" style="width: 50%"></div>
+                <div id="autoRatioBar" class="composition-bar-auto" style="width: 50%"></div>
+              </div>
+              <div class="composition-legend">
+                <span class="legend-item">
+                  <span class="legend-swatch swatch-lavender"></span>
+                  <span id="customLegendText">0 Custom</span>
+                </span>
+                <span class="legend-item">
+                  <span class="legend-swatch swatch-blue"></span>
+                  <span id="autoLegendText">0 Auto</span>
+                </span>
+              </div>
+            </div>
+            <div class="activity-divider"></div>
+            <ul id="recentActivityList" class="activity-list"></ul>
+          </article>
+        </div>
+
+        <!-- URL History & Link Management Table -->
+        <article class="card history-card" aria-labelledby="historyHeading">
+          <div class="history-header">
+            <div>
+              <h3 id="historyHeading">Recent Shortened URLs</h3>
+              <p class="card-subtitle">Search by alias or destination, filter by type, inspect stats, or delete links.</p>
+            </div>
+
+            <div class="history-controls">
+              <div class="filter-tabs" role="group" aria-label="Filter links by type">
+                <button type="button" class="filter-tab active" data-filter="all">All</button>
+                <button type="button" class="filter-tab" data-filter="custom">Custom</button>
+                <button type="button" class="filter-tab" data-filter="auto">Auto</button>
+              </div>
+
+              <select id="sortSelect" class="sort-select" aria-label="Sort links">
+                <option value="newest">Newest First</option>
+                <option value="clicks">Most Clicked</option>
+                <option value="accessed">Recently Accessed</option>
+              </select>
+
+              <div class="search-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search alias or URL..."
+                  aria-label="Search shortened URLs"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="tableSkeleton" class="skeleton-wrap">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </div>
+            <h4 id="emptyTitle">No shortened URLs yet</h4>
+            <p id="emptyDesc">Paste a long URL in the hero bar above to create your first short link.</p>
+          </div>
+
+          <div id="tableWrap" class="table-wrap hidden">
+            <table class="links-table">
+              <thead>
+                <tr>
+                  <th>Short Link</th>
+                  <th>Destination URL</th>
+                  <th>Clicks</th>
+                  <th>Created</th>
+                  <th class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="linksTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker">Architecture</span>
+          <h2>Engineered for clean developer workflows</h2>
+          <p>Every redirect, alias validation, and analytics update runs deterministically on your own Express + SQLite stack.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon icon-lavender" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </span>
+            <h3>Sub-millisecond 302 Redirects</h3>
+            <p>Indexed SQLite lookups atomically increment click counts and timestamps before redirecting via standard HTTP 302.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon icon-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </span>
+            <h3>Custom Alias Guardrails</h3>
+            <p>Reserve readable 3–32 character slugs with automatic 409 conflict checks and reserved-route protection.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon icon-navy" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="8" height="8" x="3" y="3" rx="2" />
+                <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+                <rect width="8" height="8" x="13" y="13" rx="2" />
+              </svg>
+            </span>
+            <h3>Automatic Deduplication</h3>
+            <p>Shortening the same URL without a custom alias reuses the existing short link instead of duplicating database rows.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon icon-teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <h3>Protocol &amp; Payload Safety</h3>
+            <p>Strict URL normalization rejects unsafe protocols such as <code>javascript:</code> and enforces 16KB JSON payload limits.</p>
+          </article>
+        </div>
+
+        <!-- Developer API Quick Reference -->
+        <div class="api-banner">
+          <div class="api-banner-text">
+            <span class="badge badge-lavender">REST API</span>
+            <h3>Integrate SnipLink directly from your CLI or backend</h3>
+            <p>Use <code>POST /api/urls</code>, <code>GET /api/urls/:code</code>, and <code>DELETE /api/urls/:code</code> with JSON responses.</p>
+          </div>
+          <pre class="api-snippet"><code>curl -X POST http://localhost:3000/api/urls \
+  -H "Content-Type: application/json" \
+  -d '{"originalUrl":"https://example.com","customAlias":"docs"}'</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-kicker">Workflow</span>
+          <h2>How SnipLink works</h2>
+          <p>Three clean steps from long destination URL to measurable short link.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Validate &amp; Normalize</h3>
+            <p>Paste your destination link. SnipLink validates the domain and protocol and checks for an existing reusable short code.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Generate or Brand</h3>
+            <p>Create a collision-free 7-character <code>nanoid</code> slug automatically, or assign your own custom alias.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Share &amp; Inspect Clicks</h3>
+            <p>Copy your short URL in one click. Every redirect updates click counts and last-accessed timestamps in SQLite.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="/" class="brand" aria-label="SnipLink Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SnipLink</strong>
+            <span class="brand-pill">dev</span>
+          </span>
+        </a>
+
+        <div class="developer-signature">
+          <span class="signature-label">DESIGNED &amp; DEVELOPED BY</span>
+          <div class="signature-name">Made with <strong>MAK.</strong></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Built for transparent community impact.</p>
+        <p class="footer-note">Independent student project &middot; Not an official university website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Analytics Detail Modal -->
+  <div id="detailsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-lavender">Link Telemetry</span>
+          <h3 id="modalTitle">Short Link Details</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close analytics modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="modalCopyBtn" class="btn btn-secondary btn-sm">Copy Short URL</button>
+        <a id="modalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Short Link</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="confirmDeleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div class="confirm-header-group">
+          <span class="confirm-icon-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" />
+              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+            </svg>
+          </span>
+          <div>
+            <h3 id="confirmDeleteTitle">Delete short link?</h3>
+            <p class="confirm-subtitle">This removes the redirect and its click history permanently.</p>
+          </div>
+        </div>
+        <button type="button" id="closeConfirmBtn" class="icon-btn" aria-label="Cancel deletion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-target-box">
+          <span>Short Code</span>
+          <strong id="confirmDeleteCode">/code</strong>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+          <span class="btn-label">Delete Link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

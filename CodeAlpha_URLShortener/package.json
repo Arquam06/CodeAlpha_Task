@@ -1,0 +1,29 @@
+{
+  "name": "codealpha-url-shortener",
+  "version": "1.0.0",
+  "description": "CodeAlpha Backend Development Internship Task 1: Simple URL Shortener with Node.js, Express.js, SQLite, and a responsive SaaS dashboard.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "url-shortener",
+    "nodejs",
+    "express",
+    "sqlite",
+    "codealpha"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "nanoid": "^5.1.5"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.0"
+  }
+}
